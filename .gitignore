@@ -1,0 +1,35 @@
+# Private configuration files
+/config/config.php
+/config/2fa_key.php
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Composer dependencies
+/vendor/
+
+# Uploaded files
+/uploads/
+
+# Private database exports
+/sql/career_coach_db.sql
+
+# Screenshots pending privacy review
+/docs/screenshots/
+
+# Log files
+*.log
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+/.vscode/
