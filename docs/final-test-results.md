@@ -96,7 +96,7 @@
 
 | ID | Test | Status |
 |---|---|---|
-| R01 | Clean installation using README instructions | Pending |
+| R01 | Clean installation using README instructions | Pass — registration, login, AI analysis and history verified in separate installation |
 | R02 | Final repository update | Pending |
 | R03 | Final ZIP package verification | Pending |
 
