@@ -96,11 +96,14 @@ function verifyTwoFactorCode(
     string $secret,
     string $code
 ): bool {
+    // Validate the authentication code format
     if (!preg_match('/^[0-9]{6}$/D', $code)) {
         return false;
     }
 
+    // Create the authenticator instance
     $totp = TOTP::create($secret);
 
-    return $totp->verify($code);
+    // Allow a small clock difference of 15 seconds
+    return $totp->verify($code, null, 15);
 }

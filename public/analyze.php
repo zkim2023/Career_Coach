@@ -19,7 +19,12 @@ $baseUrl = '/Career_Coach/public/';
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-</head>
+    
+    <!-- CSRF token for secure API requests -->
+    <meta name="csrf-token"
+      content="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+    </head>
 
 <body>
 
@@ -40,10 +45,7 @@ $baseUrl = '/Career_Coach/public/';
             </p>
 
             <p class="privacy-notice">
-                Your resume and job description will be sent
-                to Google Gemini for analysis and saved to
-                your account. Avoid including unnecessary
-                personal or confidential information.
+                Your resume and job description will be sent to Google Gemini for AI analysis and saved to your account. This application uses the free Gemini API tier, which may use submitted content to improve Google's products and services. Only submit fictional or anonymized resumes and job descriptions. Do not include personal, sensitive, or confidential information.
             </p>
 
             <!-- Resume Analysis Form -->
@@ -599,7 +601,7 @@ $baseUrl = '/Career_Coach/public/';
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 
 <!-- Main JavaScript -->
-<script src="assets/js/app.js" defer></script>
+<script src="assets/js/app.js?v=<?= filemtime(__DIR__ . '/assets/js/app.js') ?>" defer></script>
 
 </body>
 </html>

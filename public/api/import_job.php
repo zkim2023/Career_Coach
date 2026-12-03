@@ -312,7 +312,11 @@ $attempts[] = $now;
 
 $_SESSION['job_import_attempts'] = $attempts;
 
-// Release session lock
+// Validate CSRF token before processing the request
+require_once __DIR__ . '/../../includes/csrf.php';
+requireCsrfToken();
+
+// Release session lock before calling Gemini
 session_write_close();
 
 try {

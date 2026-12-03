@@ -368,6 +368,10 @@ if (empty($_SESSION['user_id'])) {
 // Get logged-in user ID
 $userId = (int) $_SESSION['user_id'];
 
+// Validate CSRF token before processing the request
+require_once __DIR__ . '/../../includes/csrf.php';
+requireCsrfToken();
+
 // Release session lock before calling Gemini
 session_write_close();
 

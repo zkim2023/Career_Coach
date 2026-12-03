@@ -1,6 +1,7 @@
 /* =========================================
    AI CAREER COACH & CV REVIEWER
-   FILE 8: app.js
+   FILE: app.js
+   TASK 4 - FINAL SECURITY UPDATE
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -13,23 +14,37 @@ document.addEventListener("DOMContentLoaded", function () {
     const navLinks = document.getElementById("nav-links");
 
     if (menuToggle && navLinks) {
-
         menuToggle.addEventListener("click", function () {
-
             const isOpen = navLinks.classList.toggle("active");
 
             menuToggle.setAttribute(
                 "aria-expanded",
                 String(isOpen)
             );
-
         });
-
     }
 
+    /* =====================================
+       SECTION 2: CSRF PROTECTION
+    ===================================== */
+
+    function getCsrfToken() {
+
+        const meta = document.querySelector(
+            'meta[name="csrf-token"]'
+        );
+
+        if (!meta || !meta.content.trim()) {
+            throw new Error(
+                "Security token is missing. Refresh the page and try again."
+            );
+        }
+
+        return meta.content;
+    }
 
     /* =====================================
-       SECTION 2: CHARACTER COUNTERS
+       SECTION 3: CHARACTER COUNTERS
     ===================================== */
 
     const cvText = document.getElementById("cvText");
@@ -45,7 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         counter.textContent = textarea.value.length;
-
     }
 
     if (cvText && cvCount) {
@@ -55,7 +69,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         updateCounter(cvText, cvCount);
-
     }
 
     if (jobText && jobCount) {
@@ -65,12 +78,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         updateCounter(jobText, jobCount);
-
     }
 
-
     /* =====================================
-       SECTION 3: ANALYZER ELEMENTS
+       SECTION 4: ANALYZER ELEMENTS
     ===================================== */
 
     const analyzeForm = document.getElementById("analyzeForm");
@@ -111,9 +122,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let isUploadingResume = false;
     let isImportingJob = false;
 
-
     /* =====================================
-       SECTION 4: ALERT MESSAGES
+       SECTION 5: ALERT MESSAGES
     ===================================== */
 
     function showAlert(message, type = "success") {
@@ -131,17 +141,12 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         if (type === "error") {
-
             analyzeAlert.classList.add("alert-error");
-
         } else {
-
             analyzeAlert.classList.add("alert-success");
-
         }
 
         analyzeAlert.hidden = false;
-
     }
 
     if (dismissAlert && analyzeAlert) {
@@ -149,12 +154,10 @@ document.addEventListener("DOMContentLoaded", function () {
         dismissAlert.addEventListener("click", function () {
             analyzeAlert.hidden = true;
         });
-
     }
 
-
     /* =====================================
-       SECTION 5: RENDER LISTS
+       SECTION 6: RENDER LISTS
     ===================================== */
 
     function renderList(elementId, items) {
@@ -180,7 +183,6 @@ document.addEventListener("DOMContentLoaded", function () {
             list.appendChild(listItem);
 
             return;
-
         }
 
         items.forEach(function (item) {
@@ -191,50 +193,40 @@ document.addEventListener("DOMContentLoaded", function () {
             listItem.textContent = item;
 
             list.appendChild(listItem);
-
         });
-
     }
 
-
     /* =====================================
-       SECTION 6: MATCH SCORE CATEGORIES
+       SECTION 7: MATCH SCORE CATEGORIES
     ===================================== */
 
     function getScoreCategory(score) {
 
         if (score >= 85) {
-
             return {
                 label: "Excellent Match",
                 color: "#15803d"
             };
-
         }
 
         if (score >= 70) {
-
             return {
                 label: "Strong Match",
                 color: "#2563eb"
             };
-
         }
 
         if (score >= 40) {
-
             return {
                 label: "Moderate Match",
                 color: "#b45309"
             };
-
         }
 
         return {
             label: "Weak Match",
             color: "#dc2626"
         };
-
     }
 
     function renderScore(score) {
@@ -248,7 +240,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             matchScore.textContent = score + "%";
             matchScore.style.color = category.color;
-
         }
 
         if (scoreProgress) {
@@ -260,21 +251,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 "aria-valuenow",
                 String(score)
             );
-
         }
 
         if (scoreCategory) {
 
             scoreCategory.textContent = category.label;
             scoreCategory.style.color = category.color;
-
         }
-
     }
 
-
     /* =====================================
-       SECTION 7: SKILL STATISTICS
+       SECTION 8: SKILL STATISTICS
     ===================================== */
 
     function renderSkillStatistics(matched, missing) {
@@ -291,7 +278,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             missingPercentage = 100 - matchedPercentage;
-
         }
 
         if (matchedCount) {
@@ -307,7 +293,6 @@ document.addEventListener("DOMContentLoaded", function () {
             matchedPercent.textContent = totalSkills > 0
                 ? matchedPercentage + "%"
                 : "N/A";
-
         }
 
         if (missingPercent) {
@@ -315,14 +300,11 @@ document.addEventListener("DOMContentLoaded", function () {
             missingPercent.textContent = totalSkills > 0
                 ? missingPercentage + "%"
                 : "N/A";
-
         }
-
     }
 
-
     /* =====================================
-       SECTION 8: KEYWORD HIGHLIGHTING
+       SECTION 9: KEYWORD HIGHLIGHTING
     ===================================== */
 
     function escapeRegExp(value) {
@@ -331,7 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
             /[.*+?^${}()|[\]\\]/g,
             "\\$&"
         );
-
     }
 
     function highlightJobDescription(text, matched, missing) {
@@ -350,7 +331,6 @@ document.addEventListener("DOMContentLoaded", function () {
             missing.map(skill => skill.trim().toLowerCase())
         );
 
-        // Combine skills and remove duplicates
         const keywords = Array.from(
             new Set([...matchedSet, ...missingSet])
         ).filter(Boolean);
@@ -365,7 +345,6 @@ document.addEventListener("DOMContentLoaded", function () {
             highlightedJob.textContent = text;
 
             return;
-
         }
 
         const pattern = new RegExp(
@@ -399,13 +378,11 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
 
                 mark.className = "keyword-missing";
-
             }
 
             highlightedJob.appendChild(mark);
 
             lastIndex = index + keyword.length;
-
         }
 
         highlightedJob.appendChild(
@@ -413,12 +390,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 text.slice(lastIndex)
             )
         );
-
     }
 
-
     /* =====================================
-       SECTION 9: FILTER AND SORT SUGGESTIONS
+       SECTION 10: FILTER AND SORT SUGGESTIONS
     ===================================== */
 
     function updateSuggestions() {
@@ -429,7 +404,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let suggestions = [...latestAnalysis.suggestions];
 
-        // Filter suggestions
         if (suggestionFilter) {
 
             const search = suggestionFilter.value
@@ -437,14 +411,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 .toLowerCase();
 
             suggestions = suggestions.filter(function (item) {
-
                 return item.toLowerCase().includes(search);
-
             });
-
         }
 
-        // Sort suggestions
         if (suggestionSort) {
 
             if (suggestionSort.value === "az") {
@@ -458,13 +428,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 suggestions.sort(function (a, b) {
                     return b.localeCompare(a);
                 });
-
             }
-
         }
 
         renderList("suggestionsList", suggestions);
-
     }
 
     if (suggestionFilter) {
@@ -473,7 +440,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "input",
             updateSuggestions
         );
-
     }
 
     if (suggestionSort) {
@@ -482,12 +448,10 @@ document.addEventListener("DOMContentLoaded", function () {
             "change",
             updateSuggestions
         );
-
     }
 
-
     /* =====================================
-       SECTION 10: RENDER ANALYSIS RESULTS
+       SECTION 11: RENDER ANALYSIS RESULTS
     ===================================== */
 
     function renderResults(data, submittedJob) {
@@ -508,7 +472,6 @@ document.addEventListener("DOMContentLoaded", function () {
             interviewQuestions: data.interviewQuestions || []
         };
 
-        // Reset suggestion controls
         if (suggestionFilter) {
             suggestionFilter.value = "";
         }
@@ -540,12 +503,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (resultsSection) {
             resultsSection.hidden = false;
         }
-
     }
 
-
     /* =====================================
-       SECTION 11: COPY ANALYSIS RESULTS
+       SECTION 12: COPY ANALYSIS RESULTS
     ===================================== */
 
     function formatAnalysisResults() {
@@ -556,9 +517,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const data = latestAnalysis;
 
-        const category = getScoreCategory(
-            data.matchScore
-        );
+        const category = getScoreCategory(data.matchScore);
 
         return [
             "AI CAREER COACH - RESUME ANALYSIS",
@@ -584,7 +543,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "AI-generated feedback is a suggestion, not a guarantee."
 
         ].join("\n");
-
     }
 
     if (copyResultsButton) {
@@ -601,7 +559,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     );
 
                     return;
-
                 }
 
                 try {
@@ -621,17 +578,13 @@ document.addEventListener("DOMContentLoaded", function () {
                         "Unable to copy the analysis results.",
                         "error"
                     );
-
                 }
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 12: PRINT ANALYSIS RESULTS
+       SECTION 13: PRINT ANALYSIS RESULTS
     ===================================== */
 
     if (printResultsButton) {
@@ -648,19 +601,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     );
 
                     return;
-
                 }
 
                 window.print();
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 13: FORM VALIDATION
+       SECTION 14: FORM VALIDATION
     ===================================== */
 
     function validateAnalyzer() {
@@ -689,7 +638,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 cvError.textContent =
                     "Please paste or upload your resume.";
-
             }
 
             if (cvText) {
@@ -698,11 +646,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     "aria-invalid",
                     "true"
                 );
-
             }
 
             isValid = false;
-
         }
 
         if (!jobText || jobText.value.trim() === "") {
@@ -711,7 +657,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 jobError.textContent =
                     "Please paste or import a job description.";
-
             }
 
             if (jobText) {
@@ -720,55 +665,49 @@ document.addEventListener("DOMContentLoaded", function () {
                     "aria-invalid",
                     "true"
                 );
-
             }
 
             isValid = false;
-
         }
 
         // Match the PHP backend's byte limits
         const encoder = new TextEncoder();
 
-        if (cvText &&
-            encoder.encode(cvText.value.trim()).length > 100000) {
+        if (
+            cvText &&
+            encoder.encode(cvText.value.trim()).length > 100000
+        ) {
 
             if (cvError) {
-
-                cvError.textContent =
-                    "Your CV is too long.";
-
+                cvError.textContent = "Your CV is too long.";
             }
 
             cvText.setAttribute("aria-invalid", "true");
 
             isValid = false;
-
         }
 
-        if (jobText &&
-            encoder.encode(jobText.value.trim()).length > 100000) {
+        if (
+            jobText &&
+            encoder.encode(jobText.value.trim()).length > 100000
+        ) {
 
             if (jobError) {
 
                 jobError.textContent =
                     "Your job description is too long.";
-
             }
 
             jobText.setAttribute("aria-invalid", "true");
 
             isValid = false;
-
         }
 
         return isValid;
-
     }
 
-
     /* =====================================
-       SECTION 14: CONNECT TO PHP API
+       SECTION 15: CONNECT TO PHP API
     ===================================== */
 
     async function analyzeResume(cv, job) {
@@ -778,7 +717,8 @@ document.addEventListener("DOMContentLoaded", function () {
             method: "POST",
 
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "X-CSRF-Token": getCsrfToken()
             },
 
             credentials: "same-origin",
@@ -787,7 +727,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 cv: cv,
                 job: job
             })
-
         });
 
         let data;
@@ -801,7 +740,6 @@ document.addEventListener("DOMContentLoaded", function () {
             throw new Error(
                 "The server returned an invalid response. Please try again."
             );
-
         }
 
         if (!response.ok) {
@@ -809,18 +747,18 @@ document.addEventListener("DOMContentLoaded", function () {
             throw new Error(
                 data?.error || "Unable to analyze your resume."
             );
-
         }
 
-        if (!data ||
+        if (
+            !data ||
             !Number.isInteger(data.matchScore) ||
             data.matchScore < 0 ||
-            data.matchScore > 100) {
+            data.matchScore > 100
+        ) {
 
             throw new Error(
                 "The server returned an invalid analysis."
             );
-
         }
 
         const requiredArrays = [
@@ -832,24 +770,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         for (const key of requiredArrays) {
 
-            if (!Array.isArray(data[key]) ||
-                !data[key].every(item => typeof item === "string")) {
+            if (
+                !Array.isArray(data[key]) ||
+                !data[key].every(item => typeof item === "string")
+            ) {
 
                 throw new Error(
                     "The server returned incomplete analysis results."
                 );
-
             }
-
         }
 
         return data;
-
     }
 
-
     /* =====================================
-       SECTION 15: ANALYZE BUTTON AND SPINNER
+       SECTION 16: ANALYZE BUTTON AND SPINNER
     ===================================== */
 
     if (analyzeForm) {
@@ -860,13 +796,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
-                // Prevent overlapping requests
-                if (isAnalyzing ||
+                if (
+                    isAnalyzing ||
                     isUploadingResume ||
-                    isImportingJob) {
-
+                    isImportingJob
+                ) {
                     return;
-
                 }
 
                 if (analyzeAlert) {
@@ -896,7 +831,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     analyzeButton.disabled = true;
                     analyzeButton.textContent = "Analyzing...";
-
                 }
 
                 updateInputButtons();
@@ -917,11 +851,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 } catch (error) {
 
-                    console.error(
-                        "Analysis error:",
-                        error
-                    );
-
                     showAlert(
                         error.message || "Something went wrong.",
                         "error"
@@ -938,21 +867,16 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (analyzeButton) {
 
                         analyzeButton.textContent = "Analyze Resume";
-
                     }
 
                     updateInputButtons();
-
                 }
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 16: RESUME UPLOAD ELEMENTS
+       SECTION 17: RESUME UPLOAD ELEMENTS
     ===================================== */
 
     const pasteResumeTab =
@@ -981,9 +905,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedResumeFile = null;
 
-
     /* =====================================
-       SECTION 17: JOB LINK IMPORT ELEMENTS
+       SECTION 18: JOB LINK IMPORT ELEMENTS
     ===================================== */
 
     const pasteJobTab =
@@ -1004,9 +927,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const jobImportStatus =
         document.getElementById("jobImportStatus");
 
-
     /* =====================================
-       SECTION 18: INPUT BUTTON STATES
+       SECTION 19: INPUT BUTTON STATES
     ===================================== */
 
     function updateInputButtons() {
@@ -1033,14 +955,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (control) {
                 control.disabled = busy;
             }
-
         });
-
     }
 
-
     /* =====================================
-       SECTION 19: INPUT STATUS MESSAGES
+       SECTION 20: INPUT STATUS MESSAGES
     ===================================== */
 
     function showInputStatus(element, message, type) {
@@ -1058,26 +977,22 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         if (type) {
-
             element.classList.add("status-" + type);
-
         }
-
     }
 
-
     /* =====================================
-       SECTION 20: RESUME INPUT SWITCHING
+       SECTION 21: RESUME INPUT SWITCHING
     ===================================== */
 
     function setResumeMode(mode) {
 
-        if (!pasteResumeTab ||
+        if (
+            !pasteResumeTab ||
             !uploadResumeTab ||
-            !resumeUploadPanel) {
-
+            !resumeUploadPanel
+        ) {
             return;
-
         }
 
         const uploadMode = mode === "upload";
@@ -1109,9 +1024,7 @@ document.addEventListener("DOMContentLoaded", function () {
             cvText.placeholder = uploadMode
                 ? "Extracted resume text will appear here..."
                 : "Paste your resume here...";
-
         }
-
     }
 
     if (pasteResumeTab) {
@@ -1122,7 +1035,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 setResumeMode("paste");
             }
         );
-
     }
 
     if (uploadResumeTab) {
@@ -1133,22 +1045,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 setResumeMode("upload");
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 21: JOB INPUT SWITCHING
+       SECTION 22: JOB INPUT SWITCHING
     ===================================== */
 
     function setJobMode(mode) {
 
-        if (!pasteJobTab ||
+        if (
+            !pasteJobTab ||
             !importJobTab ||
-            !jobLinkPanel) {
-
+            !jobLinkPanel
+        ) {
             return;
-
         }
 
         const importMode = mode === "import";
@@ -1180,9 +1090,7 @@ document.addEventListener("DOMContentLoaded", function () {
             jobText.placeholder = importMode
                 ? "Imported job description will appear here..."
                 : "Paste the job description here...";
-
         }
-
     }
 
     if (pasteJobTab) {
@@ -1193,7 +1101,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 setJobMode("paste");
             }
         );
-
     }
 
     if (importJobTab) {
@@ -1204,20 +1111,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 setJobMode("import");
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 22: RESUME FILE VALIDATION
+       SECTION 23: RESUME FILE VALIDATION
     ===================================== */
 
     function validateResumeFile(file) {
 
         if (!file) {
-
             return "Please select a resume file.";
-
         }
 
         const allowedExtensions = [
@@ -1234,7 +1137,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!allowedExtensions.includes(extension)) {
 
             return "Only PDF, DOCX and TXT files are supported.";
-
         }
 
         const maxSize = 5 * 1024 * 1024;
@@ -1242,17 +1144,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (file.size <= 0) {
 
             return "The selected file is empty.";
-
         }
 
         if (file.size > maxSize) {
 
             return "The resume file must not exceed 5 MB.";
-
         }
 
         return "";
-
     }
 
     function selectResumeFile(file) {
@@ -1278,7 +1177,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             return;
-
         }
 
         selectedResumeFile = file;
@@ -1291,7 +1189,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             resumeFileName.textContent =
                 file.name + " (" + fileSize + " KB)";
-
         }
 
         showInputStatus(
@@ -1299,7 +1196,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "File selected. Click Extract Resume Text to continue.",
             "success"
         );
-
     }
 
     if (resumeFile) {
@@ -1327,17 +1223,13 @@ document.addEventListener("DOMContentLoaded", function () {
                         "",
                         ""
                     );
-
                 }
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 23: DRAG AND DROP RESUME
+       SECTION 24: DRAG AND DROP RESUME
     ===================================== */
 
     if (resumeDropZone) {
@@ -1348,16 +1240,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
-                if (isAnalyzing ||
+                if (
+                    isAnalyzing ||
                     isUploadingResume ||
-                    isImportingJob) {
-
+                    isImportingJob
+                ) {
                     return;
-
                 }
 
                 resumeDropZone.classList.add("drag-over");
-
             }
         );
 
@@ -1368,9 +1259,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!resumeDropZone.contains(event.relatedTarget)) {
 
                     resumeDropZone.classList.remove("drag-over");
-
                 }
-
             }
         );
 
@@ -1382,12 +1271,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 resumeDropZone.classList.remove("drag-over");
 
-                if (isAnalyzing ||
+                if (
+                    isAnalyzing ||
                     isUploadingResume ||
-                    isImportingJob) {
-
+                    isImportingJob
+                ) {
                     return;
-
                 }
 
                 const files = event.dataTransfer.files;
@@ -1411,7 +1300,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     );
 
                     return;
-
                 }
 
                 if (resumeFile) {
@@ -1419,26 +1307,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 selectResumeFile(files[0]);
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 24: UPLOAD RESUME API
+       SECTION 25: UPLOAD RESUME API
     ===================================== */
 
     async function extractResumeText() {
 
-        if (isAnalyzing ||
+        if (
+            isAnalyzing ||
             isUploadingResume ||
             isImportingJob ||
-            !cvText) {
-
+            !cvText
+        ) {
             return;
-
         }
 
         const validationError =
@@ -1453,7 +1338,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             return;
-
         }
 
         // Prevent accidental replacement of existing text
@@ -1466,7 +1350,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!replace) {
                 return;
             }
-
         }
 
         isUploadingResume = true;
@@ -1481,7 +1364,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (uploadResumeButton) {
 
             uploadResumeButton.textContent = "Extracting...";
-
         }
 
         showInputStatus(
@@ -1503,7 +1385,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 "api/upload_resume.php",
                 {
                     method: "POST",
+
+                    // CSRF protection for file uploads
+                    headers: {
+                        "X-CSRF-Token": getCsrfToken()
+                    },
+
                     credentials: "same-origin",
+
                     body: formData
                 }
             );
@@ -1519,7 +1408,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     "The server returned an invalid upload response."
                 );
-
             }
 
             if (!response.ok || data?.success !== true) {
@@ -1527,24 +1415,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     data?.error || "Unable to extract resume text."
                 );
-
             }
 
-            if (typeof data.text !== "string" ||
-                data.text.trim() === "") {
+            if (
+                typeof data.text !== "string" ||
+                data.text.trim() === ""
+            ) {
 
                 throw new Error(
                     "No readable resume text was found."
                 );
-
             }
 
-            if (new TextEncoder().encode(data.text).length > 100000) {
+            if (
+                new TextEncoder().encode(data.text).length > 100000
+            ) {
 
                 throw new Error(
                     "The extracted resume text is too long."
                 );
-
             }
 
             // Do not overwrite unexpected changes
@@ -1553,7 +1442,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     "The resume text changed during extraction. Please try again."
                 );
-
             }
 
             // Insert extracted text safely
@@ -1607,13 +1495,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 uploadResumeButton.textContent =
                     "Extract Resume Text";
-
             }
 
             updateInputButtons();
-
         }
-
     }
 
     if (uploadResumeButton) {
@@ -1622,12 +1507,10 @@ document.addEventListener("DOMContentLoaded", function () {
             "click",
             extractResumeText
         );
-
     }
 
-
     /* =====================================
-       SECTION 25: JOB URL VALIDATION
+       SECTION 26: JOB URL VALIDATION
     ===================================== */
 
     function validateJobUrl(value) {
@@ -1635,13 +1518,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!value) {
 
             return "Please enter a job posting URL.";
-
         }
 
         if (value.length > 2048) {
 
             return "The job posting URL is too long.";
-
         }
 
         try {
@@ -1651,42 +1532,39 @@ document.addEventListener("DOMContentLoaded", function () {
             if (parsedUrl.protocol !== "https:") {
 
                 return "Please enter a valid HTTPS job posting URL.";
-
             }
 
-            if (parsedUrl.username ||
+            if (
+                parsedUrl.username ||
                 parsedUrl.password ||
-                (parsedUrl.port && parsedUrl.port !== "443")) {
+                (parsedUrl.port && parsedUrl.port !== "443")
+            ) {
 
                 return "This job posting URL is not allowed.";
-
             }
 
         } catch (error) {
 
             return "Please enter a valid website URL.";
-
         }
 
         return "";
-
     }
 
-
     /* =====================================
-       SECTION 26: IMPORT JOB DESCRIPTION API
+       SECTION 27: IMPORT JOB DESCRIPTION API
     ===================================== */
 
     async function importJobDescription() {
 
-        if (isAnalyzing ||
+        if (
+            isAnalyzing ||
             isUploadingResume ||
             isImportingJob ||
             !jobUrl ||
-            !jobText) {
-
+            !jobText
+        ) {
             return;
-
         }
 
         const url = jobUrl.value.trim();
@@ -1702,7 +1580,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             return;
-
         }
 
         // Prevent accidental replacement of existing text
@@ -1715,7 +1592,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!replace) {
                 return;
             }
-
         }
 
         isImportingJob = true;
@@ -1730,7 +1606,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (importJobButton) {
 
             importJobButton.textContent = "Importing...";
-
         }
 
         showInputStatus(
@@ -1746,8 +1621,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 {
                     method: "POST",
 
+                    // CSRF protection for job imports
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken()
                     },
 
                     credentials: "same-origin",
@@ -1769,7 +1646,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     "The server returned an invalid import response."
                 );
-
             }
 
             if (!response.ok || data?.success !== true) {
@@ -1777,24 +1653,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     data?.error || "Unable to import the job description."
                 );
-
             }
 
-            if (typeof data.text !== "string" ||
-                data.text.trim() === "") {
+            if (
+                typeof data.text !== "string" ||
+                data.text.trim() === ""
+            ) {
 
                 throw new Error(
                     "No readable job description was found."
                 );
-
             }
 
-            if (new TextEncoder().encode(data.text).length > 100000) {
+            if (
+                new TextEncoder().encode(data.text).length > 100000
+            ) {
 
                 throw new Error(
                     "The imported job description is too long."
                 );
-
             }
 
             // Do not overwrite unexpected changes
@@ -1803,7 +1680,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(
                     "The job description changed during import. Please try again."
                 );
-
             }
 
             // Insert imported text safely
@@ -1866,13 +1742,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (importJobButton) {
 
                 importJobButton.textContent = "Import";
-
             }
 
             updateInputButtons();
-
         }
-
     }
 
     if (importJobButton) {
@@ -1881,7 +1754,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "click",
             importJobDescription
         );
-
     }
 
     // Allow Enter to import the URL
@@ -1896,17 +1768,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     event.preventDefault();
 
                     importJobDescription();
-
                 }
-
             }
         );
-
     }
 
-
     /* =====================================
-       SECTION 27: INITIALIZE INPUT MODES
+       SECTION 28: INITIALIZE INPUT MODES
     ===================================== */
 
     setResumeMode("paste");

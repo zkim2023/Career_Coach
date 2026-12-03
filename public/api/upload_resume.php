@@ -99,7 +99,11 @@ if (empty($_SESSION['user_id'])) {
     uploadError('Please log in before uploading a resume.', 401);
 }
 
-// Release the session lock
+// Validate CSRF token before processing the request
+require_once __DIR__ . '/../../includes/csrf.php';
+requireCsrfToken();
+
+// Release session lock before calling Gemini
 session_write_close();
 
 // Check that a file was uploaded
